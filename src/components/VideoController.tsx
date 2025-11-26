@@ -27,6 +27,9 @@ const VideoController = ({
     // Toggle play push 
     const togglePlay = () => {
         if (!videoRef.current) return;
+        if (videoRef.current.ended) {
+            videoRef.current.currentTime = 0;
+        }
         if (isPlaying) {
             videoRef.current.pause();
         } else {
